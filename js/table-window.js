@@ -57,4 +57,5 @@ function updateTableWindowHeroMedia() {
     info.Title || vpx.filename || table.tableDirName || "Unknown Table";
 
   updateHeroMedia(tableView.heroMedia, title);
+  playfieldModelShow(table.tableDirName);
 }

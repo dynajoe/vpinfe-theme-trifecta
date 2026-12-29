@@ -22,6 +22,7 @@ async function receiveEvent(message) {
       }
       cleanupAllMedia();
       idleBlackOn();
+      if (windowName === "table") playfieldModelSleep();
       break;
 
     case "IdleWake":
@@ -65,6 +66,9 @@ async function receiveEvent(message) {
       fadeOut();
       if (windowName !== "table") {
         cleanupAllMedia();
+      } else {
+        playfieldModelAway = true;
+        playfieldModelSleep();
       }
       break;
 
@@ -75,6 +79,9 @@ async function receiveEvent(message) {
       fadeIn();
       if (windowName !== "table") {
         updateScreen();
+      } else {
+        playfieldModelAway = false;
+        updateTableWindowHeroMedia(); // a launch from outside (voice) ends only here
       }
       break;
 
@@ -84,6 +91,8 @@ async function receiveEvent(message) {
       }
       if (windowName === "table") {
         showRemoteLaunchOverlay(message.table_name);
+        playfieldModelAway = true;
+        playfieldModelSleep();
       }
       fadeOut();
       updateScreen();
@@ -92,6 +101,7 @@ async function receiveEvent(message) {
     case "RemoteLaunchComplete":
       if (windowName === "table") {
         hideRemoteLaunchOverlay();
+        playfieldModelAway = false;
       }
       fadeIn();
       updateScreen();

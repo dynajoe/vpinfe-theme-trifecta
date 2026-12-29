@@ -65,3 +65,20 @@
     object-fit: cover;
     display: block;
 }
+
+/* The 3D playfield (js/playfield-model.js): over the movie, under the wheel */
+.playfield-model {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+    pointer-events: none;
+}
+
+.playfield-model.is-shown {
+    opacity: 1;
+}
