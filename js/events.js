@@ -68,6 +68,10 @@ async function receiveEvent(message) {
         cleanupAllMedia();
       } else {
         playfieldModelAway = true;
+        // The button's path pauses the movie itself (input.js). A launch from
+        // outside (voice) comes only through here, and the movie used to play on
+        // behind the whole game: a full CPU core, and frozen frames in the game.
+        pauseAllMedia();
         playfieldModelSleep();
       }
       break;
@@ -92,6 +96,7 @@ async function receiveEvent(message) {
       if (windowName === "table") {
         showRemoteLaunchOverlay(message.table_name);
         playfieldModelAway = true;
+        pauseAllMedia();
         playfieldModelSleep();
       }
       fadeOut();
