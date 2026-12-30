@@ -79,7 +79,7 @@ function updateHeroMedia(container, title) {
     // Entering layers are opacity 0, so removing them is invisible.
     container.querySelectorAll(".hero-media-frame.is-entering").forEach((l) => l.remove());
     const video = activeFrame.querySelector("video");
-    if (video && video.paused) video.play().catch(() => {});
+    if (video && video.paused && !playfieldModelAway) video.play().catch(() => {});
     return;
   }
 
@@ -113,7 +113,10 @@ function updateHeroMedia(container, title) {
     video.src = videoUrl;
     if (hasUsableMedia(imageUrl)) video.poster = imageUrl;
 
-    video.autoplay = true;
+    // A launch from outside can move the wheel to another table: load that movie
+    // (its first frame is what the game's end comes back to) but do not play it.
+    video.autoplay = !playfieldModelAway;
+    video.preload = "auto";
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
