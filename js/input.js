@@ -61,6 +61,30 @@ function stopAutoAdvanceTimer() {
   isAutoAdvancing = false;
 }
 
+async function playCurrentTable() {
+  isGameRunning = true;
+  if (typeof stopAutoAdvanceTimer === "function") {
+    stopAutoAdvanceTimer();
+  }
+  vpin.sendMessageToAllWindowsIncSelf({ type: "TableLaunching" });
+  // pause, NOT cleanupAllMedia: this window's hero is in full view until
+  // the 800ms fade completes, and clearing src degrades it in front of the
+  // viewer (see pauseAllMedia in utils.js for the full failure). The other
+  // windows still get cleanupAllMedia via their TableLaunching handler.
+  pauseAllMedia();
+  fadeOut();
+
+  await vpin.launchTable(currentTableIndex);
+  isGameRunning = false;
+
+  vpin.sendMessageToAllWindowsIncSelf({ type: "TableLaunchComplete" });
+  fadeIn();
+  updateScreen();
+  if (typeof startAutoAdvanceTimer === "function") {
+    startAutoAdvanceTimer();
+  }
+}
+
 async function handleInput(input) {
   // Wake FIRST: the input that wakes the cab should not also move the wheel,
   // so a blind press in a dark room lands you where you left off rather than
@@ -71,6 +95,12 @@ async function handleInput(input) {
     return;
   }
   startAutoAdvanceTimer();
+
+  if (holdingSelect) return; // Start is down: tap or hold, not decided yet
+  if (tableMenu) {
+    tableMenuInput(input);
+    return;
+  }
 
   switch (input) {
     case "joyleft":
@@ -102,27 +132,7 @@ async function handleInput(input) {
       break;
 
     case "joyselect":
-      isGameRunning = true;
-      if (typeof stopAutoAdvanceTimer === "function") {
-        stopAutoAdvanceTimer();
-      }
-      vpin.sendMessageToAllWindowsIncSelf({ type: "TableLaunching" });
-      // pause, NOT cleanupAllMedia: this window's hero is in full view until
-      // the 800ms fade completes, and clearing src degrades it in front of the
-      // viewer (see pauseAllMedia in utils.js for the full failure). The other
-      // windows still get cleanupAllMedia via their TableLaunching handler.
-      pauseAllMedia();
-      fadeOut();
-
-      await vpin.launchTable(currentTableIndex);
-      isGameRunning = false;
-
-      vpin.sendMessageToAllWindowsIncSelf({ type: "TableLaunchComplete" });
-      fadeIn();
-      updateScreen();
-      if (typeof startAutoAdvanceTimer === "function") {
-        startAutoAdvanceTimer();
-      }
+      selectPressed(playCurrentTable);
       break;
 
     case "joyup":

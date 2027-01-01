@@ -40,6 +40,10 @@ function renderWheelCarousel(track, centerIndex) {
       : isNear
         ? "wheel-card dim-near"
         : "wheel-card";
+    card.classList.toggle(
+      "is-favorite",
+      favoriteTables.has(table.tableDirName),
+    );
 
     let img = card.querySelector("img");
     let fallback = card.querySelector(".wheel-fallback");

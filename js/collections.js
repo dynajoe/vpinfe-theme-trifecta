@@ -78,7 +78,7 @@ async function nextCollection() {
   await loadCollections(); // a list made in the manager shows up without a restart
 }
 
-async function showCollection(key) {
+async function showCollection(key, at = 0) {
   if (shownCollection === ALL_TABLES.key) {
     const leaving = (vpin.tableData || [])[currentTableIndex];
     placeInAllTables = leaving ? leaving.tableDirName : "";
@@ -96,7 +96,7 @@ async function showCollection(key) {
   const index =
     key === ALL_TABLES.key
       ? vpin.tableData.findIndex((t) => t.tableDirName === placeInAllTables)
-      : 0;
+      : Math.min(at, vpin.tableData.length - 1);
   currentTableIndex = Math.max(0, index);
   vpin.sendMessageToAllWindows({
     type: "TableDataChange",

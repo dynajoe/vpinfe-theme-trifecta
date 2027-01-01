@@ -22,7 +22,10 @@ async function receiveEvent(message) {
       }
       cleanupAllMedia();
       idleBlackOn();
-      if (windowName === "table") playfieldModelSleep();
+      if (windowName === "table") {
+        closeTableMenu();
+        playfieldModelSleep();
+      }
       break;
 
     case "IdleWake":
@@ -54,6 +57,7 @@ async function receiveEvent(message) {
         }
       }
       isIdle = false;
+      if (windowName === "table") closeTableMenu();
       if (typeof stopAutoAdvanceTimer === "function") {
         stopAutoAdvanceTimer();
       }
