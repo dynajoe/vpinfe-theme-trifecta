@@ -47,16 +47,10 @@ async function receiveEvent(message) {
       // the wheel sat on>" (Joe's report). Wheel-originated launches carry
       // no name and behave exactly as before.
       if (message.table_dir && typeof vpin !== "undefined") {
-        const n = vpin.getTableCount ? vpin.getTableCount() : 0;
-        for (let i = 0; i < n; i++) {
-          const t = vpin.getTableMeta(i);
-          if (t && t.tableDirName === message.table_dir) {
-            if (i !== currentTableIndex) {
-              currentTableIndex = i;
-              updateScreen();
-            }
-            break;
-          }
+        const i = await findLaunchedTable(message.table_dir);
+        if (i >= 0 && i !== currentTableIndex) {
+          currentTableIndex = i;
+          updateScreen();
         }
       }
       isIdle = false;

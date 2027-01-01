@@ -25,6 +25,7 @@ vpin.ready.then(async () => {
   vpin.registerInputHandler(handleInput);
 
   if (windowName === "table") {
+    vpin.enableCorePaging(false); // letter-jump.js does it without losing presses
     await applyTableLayout();
     window.addEventListener("resize", () => {
       applyTableLayout().then(() => {
@@ -43,6 +44,7 @@ vpin.ready.then(async () => {
 
     if (windowName === "table") {
       updateScreen();
+      loadCollections();
       startAutoAdvanceTimer();
 
       setTimeout(() => {
