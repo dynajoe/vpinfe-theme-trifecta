@@ -20,7 +20,12 @@ function renderWheelCarousel(track, centerIndex) {
 
   cards.forEach((card) => {
     const offset = Number(card.dataset.offset || 0);
-    const index = wrapIndex(centerIndex + offset, vpin.getTableCount());
+    const count = vpin.getTableCount();
+    // A list shorter than the row shows each table once, not repeated.
+    const repeated =
+      offset < -Math.floor((count - 1) / 2) || offset > Math.floor(count / 2);
+    card.style.visibility = repeated ? "hidden" : "";
+    const index = wrapIndex(centerIndex + offset, count);
     const table = vpin.getTableMeta(index);
     const info = table.meta.Info || {};
     const vpx = table.meta.VPXFile || {};

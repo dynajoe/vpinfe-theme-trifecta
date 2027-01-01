@@ -51,13 +51,32 @@ function ensureTableView(container) {
         </div>
     `;
 
+    // Which list the wheel shows, and the button that changes it
+    const collectionBar = document.createElement('div');
+    collectionBar.className = 'collection-bar';
+    collectionBar.style.display = 'none';
+    collectionBar.innerHTML = `
+        <span class="collection-tabs"></span>
+        <span class="collection-hint"><kbd>Launch</kbd> next list</span>
+    `;
+
+    const legend = document.createElement('div');
+    legend.className = 'button-legend';
+    legend.innerHTML = `
+        <span><kbd>Flippers</kbd> browse</span>
+        <span><kbd>Magna Save</kbd> <span class="legend-jump"></span></span>
+        <span><kbd>Start</kbd> play</span>
+    `;
+
     bottomOverlay.appendChild(carouselRow);
     bottomOverlay.appendChild(infoRow);
+    bottomOverlay.appendChild(legend);
 
     shell.appendChild(heroMedia);
     shell.appendChild(bottomOverlay);
     container.appendChild(emptyState);
     container.appendChild(shell);
+    container.appendChild(collectionBar); // outside the shell: an empty list keeps its tabs
 
     tableView = {
         container,
@@ -66,6 +85,10 @@ function ensureTableView(container) {
         wheelCarousel: carousel,
         wheelTrack,
         heroMedia,
+        collectionBar,
+        collectionTabs: collectionBar.querySelector('.collection-tabs'),
+        collectionHint: collectionBar.querySelector('.collection-hint'),
+        legendJump: legend.querySelector('.legend-jump'),
         title: infoRow.querySelector('.table-title'),
         manufacturer: infoRow.querySelector('.manufacturer'),
         manufacturerSeparator: infoRow.querySelector('.manufacturer-separator'),

@@ -11,7 +11,7 @@ function setNodeText(node, value) {
 }
 
 function wrapIndex(index, length) {
-  return (index + length) % length;
+  return length > 0 ? ((index % length) + length) % length : 0;
 }
 
 function hasUsableMedia(url) {

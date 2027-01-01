@@ -125,6 +125,18 @@ async function handleInput(input) {
       }
       break;
 
+    case "joyup":
+      if (windowName === "table") nextCollection();
+      break;
+
+    case "joypageup":
+      if (windowName === "table") jumpByLetter(1);
+      break;
+
+    case "joypagedown":
+      if (windowName === "table") jumpByLetter(-1);
+      break;
+
     case "joyback":
       // Handle back button if needed
       break;

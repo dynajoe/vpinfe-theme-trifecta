@@ -90,3 +90,80 @@
     content: '\00A0';
     /* Non-breaking space to maintain height */
 }
+
+/* Letter shown for a moment after a jump by letter */
+.jump-letter {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    font-size: 560px;
+    line-height: 1;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 60px rgba(0, 0, 0, 0.95), 0 8px 24px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Collections: always visible above the wheel */
+.collection-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 410px;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+.collection-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.collection-tab {
+    padding: 8px 20px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.collection-tab.selected {
+    background: #ffb95d;
+    color: #1c1205;
+    font-weight: 700;
+}
+
+.collection-hint {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 20px;
+}
+
+.button-legend {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    padding: 0 0 18px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+}
+
+.collection-bar kbd,
+.button-legend kbd {
+    font: inherit;
+    font-weight: 700;
+    color: #ffb95d;
+    margin-right: 4px;
+}
