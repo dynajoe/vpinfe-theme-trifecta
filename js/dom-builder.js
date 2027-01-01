@@ -65,7 +65,7 @@ function ensureTableView(container) {
     legend.innerHTML = `
         <span><kbd>Flippers</kbd> browse</span>
         <span><kbd>Magna Save</kbd> <span class="legend-jump"></span></span>
-        <span><kbd>Start</kbd> play</span>
+        <span><kbd>Start</kbd> play, hold for options</span>
     `;
 
     bottomOverlay.appendChild(carouselRow);

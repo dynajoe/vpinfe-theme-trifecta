@@ -45,6 +45,8 @@ vpin.ready.then(async () => {
     if (windowName === "table") {
       updateScreen();
       loadCollections();
+      loadSelectButtons();
+      loadFavorites();
       startAutoAdvanceTimer();
 
       setTimeout(() => {

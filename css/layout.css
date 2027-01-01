@@ -161,9 +161,72 @@
 }
 
 .collection-bar kbd,
-.button-legend kbd {
+.button-legend kbd,
+.table-menu-foot kbd {
     font: inherit;
     font-weight: 700;
     color: #ffb95d;
     margin-right: 4px;
+}
+
+/* A favorite, on its wheel */
+.wheel-card.is-favorite::after {
+    content: "★";
+    position: absolute;
+    top: -6px;
+    right: -2px;
+    font-size: 30px;
+    line-height: 1;
+    color: #ffb95d;
+    text-shadow: 0 0 4px #000, 0 0 8px #000;
+}
+
+/* Hold Start: options for one table */
+.table-menu {
+    position: absolute;
+    left: 50%;
+    bottom: 520px;
+    transform: translateX(-50%);
+    z-index: 30;
+    width: 620px;
+    box-sizing: border-box;
+    padding: 28px;
+    border-radius: 18px;
+    background: rgba(8, 8, 8, 0.94);
+    border: 2px solid rgba(255, 185, 93, 0.6);
+    text-align: center;
+}
+
+.table-menu-title {
+    margin-bottom: 20px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.table-menu-item {
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.table-menu-item.selected {
+    background: #ffb95d;
+    color: #1c1205;
+    font-weight: 700;
+}
+
+.table-menu-foot {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    min-height: 28px;
+    margin-top: 20px;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.table-menu-foot.is-message {
+    color: #ffb95d;
+    font-weight: 700;
 }
